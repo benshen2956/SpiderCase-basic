@@ -24,6 +24,13 @@ class Doubantop250Spider(scrapy.Spider):
                 'quote': quote,
             }
             yield scrapy.Request(url=pic_url,callback=self.pic_parse,cb_kwargs={'pic_name':title})
+        next_url = response.xpath('//span[@class="next"]/a/@href').extract_first()
+        if next_url:
+            next_url = response.urljoin(next_url)
+            print('开始抓取下一页')
+            yield scrapy.Request(url=next_url,callback=self.parse)
+        else:
+            print("全部抓取成功！")
 
     @staticmethod
     def pic_parse(response,pic_name):
