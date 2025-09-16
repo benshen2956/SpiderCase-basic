@@ -7,4 +7,4 @@ class Doubantop250Spider(scrapy.Spider):
     start_urls = ["https://movie.douban.com/top250"]
 
     def parse(self, response,**kwargs):
-        _item = 
+        pass
